@@ -471,49 +471,43 @@ def parser(user_input_lst, verb_lst, dir_lst, prep_lst):
 ### interpreter - determine user intent
 def interpreter(user_input, master_obj_lst):
 
-	# *** user_input clean-up and variable initialization ***
-	gs = master_obj_lst[0]
+	# *** user_input clean-up and pre-parse error variable initialization ***
 	user_input_lst = input_cleanup(user_input)
 	word1 = user_input_lst[0]
+	gs = master_obj_lst[0]
+	dir_lst = gs.io.get_lst('dir_lst', 'eng')
+	one_word_full_cmd_lst = gs.io.get_lst('one_word_full_cmd_lst', 'eng')
+	reserved_syntax_lst = gs.io.get_lst('reserved_syntax_lst', 'eng')
+
+	# *** pre-parse error checking ***
+	# error if user input contains reserved syntax words
+	for word in user_input_lst:
+		if word in reserved_syntax_lst:
+			return None, "What??"
+		
+	# one-word commands where user_input_lst is longer than one word
+	if len(user_input_lst) > 1 and word1 in dir_lst + one_word_full_cmd_lst:
+		return None, f"There are too many words in that sentence. '{word1.capitalize()}' is a one word command!"
+
+	# *** full variable initialization ***
 	tst_mode = gs.core.is_debug # test mode is linked to debug mode
+	debug_pwd = gs.io.get_str_nr('debug_pwd', 'eng')
+
 	interp_err = None
 	do_noun_obj = None
 	id_noun_obj = None
 	action_lst = None
 
-	dir_lst = gs.io.get_lst('dir_lst', 'eng')
-	one_word_full_cmd_lst = gs.io.get_lst('one_word_full_cmd_lst', 'eng')
-#	reserved_syntax_lst = ['verb_syn', 'hero_obj', 'hero_rm_obj', 'verb_str', 'do_noun_str', 'id_noun_str', 'prep_phrase_convert']
-	reserved_syntax_lst = gs.io.get_lst('reserved_syntax_lst', 'eng')
-
-	# *** pre-parse error checking ***
-
-	# error if user input contains reserved syntax words
-	for word in user_input_lst:
-		if word in reserved_syntax_lst:
-#		if word in ['verb_syn', 'hero_obj', 'hero_rm_obj', 'verb_str', 'do_noun_str', 'id_noun_str', 'prep_phrase_convert']: # reserved syntax
-			return None, "What??"
-		
-	# one-word commands where user_input_lst is longer than one word
-	if len(user_input_lst) > 1 and word1 in dir_lst + one_word_full_cmd_lst:
-#	if len(user_input_lst) > 1 and word1 in dir_lst + ['inventory', 'wait']:
-		return None, f"There are too many words in that sentence. '{word1.capitalize()}' is a one word command!"
-
-	# *** list definitions ***
 	action_verb_lst = gs.io.get_lst('action_verb_lst','eng') # have a method and / or err routine
 	non_action_verb_lst = gs.io.get_lst('non_action_verb_lst','eng') # subsituted in syntax or asym_syn()
 	syn_verb_lst = gs.io.get_lst('syn_verb_lst', 'eng') # are substituted pre do_noun infer
 	debug_cmd_lst = gs.io.get_lst('debug_cmd_lst', 'eng') # full cmds only usable in debug mode
 	verb_lst = action_verb_lst + non_action_verb_lst + syn_verb_lst + debug_cmd_lst
 
-	debug_pwd = gs.io.get_str_nr('debug_pwd', 'eng')
 	prep_lst = [
 			'at', 'in', 'out', 'on', 'off', 'to', 'from', 'with','by','for','of','about','under','over',
 			'between','behind','before','after','through','around','into', 'above', 'atop', 'down'
-#			] + debug_pwd_lst
 			] + [debug_pwd]
-
-
 	verb_requires_prep_lst = ['climb'] # why not 'go'
 	intransitive_verb_lst = ['go', 'inventory', 'stand', 'jump', 'wait']
 	prep_verb_do_meth_lst = ['unlock', 'lock', 'attack', 'drink']
