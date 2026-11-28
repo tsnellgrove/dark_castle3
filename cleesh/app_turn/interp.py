@@ -482,14 +482,21 @@ def interpreter(user_input, master_obj_lst):
 	action_lst = None
 
 	dir_lst = gs.io.get_lst('dir_lst', 'eng')
+	one_word_full_cmd_lst = gs.io.get_lst('one_word_full_cmd_lst', 'eng')
+#	reserved_syntax_lst = ['verb_syn', 'hero_obj', 'hero_rm_obj', 'verb_str', 'do_noun_str', 'id_noun_str', 'prep_phrase_convert']
+	reserved_syntax_lst = gs.io.get_lst('reserved_syntax_lst', 'eng')
 
 	# *** pre-parse error checking ***
+
 	# error if user input contains reserved syntax words
 	for word in user_input_lst:
-		if word in ['verb_syn', 'hero_obj', 'hero_rm_obj', 'verb_str', 'do_noun_str', 'id_noun_str', 'prep_phrase_convert']: # reserved syntax
+		if word in reserved_syntax_lst:
+#		if word in ['verb_syn', 'hero_obj', 'hero_rm_obj', 'verb_str', 'do_noun_str', 'id_noun_str', 'prep_phrase_convert']: # reserved syntax
 			return None, "What??"
+		
 	# one-word commands where user_input_lst is longer than one word
-	if len(user_input_lst) > 1 and word1 in dir_lst + ['inventory', 'wait']:
+	if len(user_input_lst) > 1 and word1 in dir_lst + one_word_full_cmd_lst:
+#	if len(user_input_lst) > 1 and word1 in dir_lst + ['inventory', 'wait']:
 		return None, f"There are too many words in that sentence. '{word1.capitalize()}' is a one word command!"
 
 	# *** list definitions ***

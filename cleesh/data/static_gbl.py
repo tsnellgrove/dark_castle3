@@ -27,9 +27,22 @@ engine_static_dict = {
 	'meta_one_cmd_lst' : [
 			'quit', 'restart','score', 'version', 'credits', 'verbose', 'brief', 'superbrief', 
 			'rand_mode', 'save', 'restore'
-			], # meta commands have no method, do not interact with gam, and are handled in app_main.py
+			], # meta commands have no method, do not interact w/ game; are handled in app_main.py
 
-	'meta_two_cmd_lst' : ['debug', 'help'], # meta comamands with an argument
+	'meta_two_cmd_lst' : ['debug', 'help'], # meta comamands that take an argument
+
+	'dir_lst' : [
+			'north', 'south', 'east', 'west',  
+            'northeast', 'northwest', 'southeast', 'southwest', 
+			'up', 'down'
+			], # cardinal directions
+
+	'one_word_full_cmd_lst' : ['inventory', 'wait'], # full commands that are only ever one word
+
+	'reserved_syntax_lst' : [
+        	'verb_syn', 'hero_obj', 'hero_rm_obj', 'verb_str', 
+            'do_noun_str', 'id_noun_str', 'prep_phrase_convert'
+            ], # reserved syntax words that are not allowed in user input
 
 	'action_verb_lst' : [
 			'attack', 'climb', 'close', 'doff', 'drink', 'drop', 
@@ -59,11 +72,6 @@ engine_static_dict = {
 
 	'debug_disp_lst' : ['get_weight', 'capacity', 'where_is', 'rand_mode'], # used for help; 'rand_mode' = meta_cmd
 
-	'dir_lst' : [
-			'north', 'south', 'east', 'west',  
-            'northeast', 'northwest', 'southeast', 'southwest', 
-			'up', 'down'
-			],
 
 
 	### interp lists ###
