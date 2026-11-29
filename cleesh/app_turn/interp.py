@@ -392,6 +392,8 @@ def infer_prep(gs, verb_str):
 			gs.io.buffer(f"(choosing the 'down' direction in which to climb)")
 		else:
 			err_txt = f"Which way do you want to {verb_str}, up or down?"
+	elif verb_str == 'go':
+		err_txt = f"Which way do you want to {verb_str}?"
 
 	return prep_inferred, prep_str, err_txt
 
@@ -503,14 +505,9 @@ def interpreter(user_input, master_obj_lst):
 	syn_verb_lst = gs.io.get_lst('syn_verb_lst', 'eng') # are substituted pre do_noun infer
 	debug_cmd_lst = gs.io.get_lst('debug_cmd_lst', 'eng') # full cmds only usable in debug mode
 	verb_lst = action_verb_lst + non_action_verb_lst + syn_verb_lst + debug_cmd_lst
+	full_prep_lst = gs.io.get_lst('prep_lst', 'eng') + [debug_pwd] # available prepositions
 
-	full_prep_lst = gs.io.get_lst('prep_lst', 'eng') + [debug_pwd]
-#	prep_lst = gs.io.get_lst('prep_lst', 'eng') + [debug_pwd]
-#	prep_lst = [
-#			'at', 'in', 'out', 'on', 'off', 'to', 'from', 'with','by','for','of','about','under','over',
-#			'between','behind','before','after','through','around','into', 'above', 'atop', 'down'
-#			] + [debug_pwd]
-	verb_requires_prep_lst = ['climb'] # why not 'go'
+	verb_requires_prep_lst = ['climb', 'go'] # infer / error if no prep given
 	intransitive_verb_lst = ['go', 'inventory', 'stand', 'jump', 'wait']
 	prep_verb_do_meth_lst = ['unlock', 'lock', 'attack', 'drink']
 
@@ -585,19 +582,19 @@ def interpreter(user_input, master_obj_lst):
 			else:
 				return None, f"{err_txt}"
 		
-		# if do_prep not given and verb requires one, attempt to infer; return error if ambiguous
-		# placed after do_noun proc (not alongside the prep_phrase_convert check above) so that when both
-		# the noun and the direction are inferred, the noun's inference hint reads first - "(the Tree)"
-		# before "(choosing the 'up' direction...)" - matching natural reading order
-		if len(do_prep_cmd_lst) == 0 and verb_cmd_lst[0] in verb_requires_prep_lst:
-			prep_inferred, prep_str, err_txt = infer_prep(gs, verb_cmd_lst[0])
-			if prep_inferred:
-				do_prep_cmd_lst = [prep_str]
-			else:
-				return None, f"{err_txt}" # was unable to fully test
-		if tst_mode:
-			cmd_lst = verb_cmd_lst + do_prep_cmd_lst + do_noun_cmd_lst + id_prep_cmd_lst + id_noun_cmd_lst
-			print(f"user_cmd_lst_post_do_noun_proc: {cmd_lst}")
+	# if do_prep not given and verb requires one, attempt to infer; return error if ambiguous
+	# placed after do_noun proc (not alongside the prep_phrase_convert check above) so that when both
+	# the noun and the direction are inferred, the noun's inference hint reads first - "(the Tree)"
+	# before "(choosing the 'up' direction...)" - matching natural reading order
+	if len(do_prep_cmd_lst) == 0 and verb_cmd_lst[0] in verb_requires_prep_lst:
+		prep_inferred, prep_str, err_txt = infer_prep(gs, verb_cmd_lst[0])
+		if prep_inferred:
+			do_prep_cmd_lst = [prep_str]
+		else:
+			return None, f"{err_txt}" # was unable to fully test
+	if tst_mode:
+		cmd_lst = verb_cmd_lst + do_prep_cmd_lst + do_noun_cmd_lst + id_prep_cmd_lst + id_noun_cmd_lst
+		print(f"user_cmd_lst_post_do_noun_proc: {cmd_lst}")
 
 	# *** aysm_syn - used by all verbs ***
 	# check for conditional asymetric verb synonym
