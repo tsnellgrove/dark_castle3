@@ -1714,7 +1714,7 @@ To Do List - Dark Castle v3
 					- DONE: sort out debug_cmd_lst
 					- DONE: centralize main verb lists
 					- DONE: sort out pre-parse errors
-					- TBD: sort out specialized verb lists
+					- INPROC: sort out specialized verb lists
 					- TBD: elim unused central lists / sort out help display lists
 					- TBD: elim indepedent 'start with a known verb!' errors
 					- TBD: re-order / optimize interp() intialization

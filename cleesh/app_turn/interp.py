@@ -504,10 +504,12 @@ def interpreter(user_input, master_obj_lst):
 	debug_cmd_lst = gs.io.get_lst('debug_cmd_lst', 'eng') # full cmds only usable in debug mode
 	verb_lst = action_verb_lst + non_action_verb_lst + syn_verb_lst + debug_cmd_lst
 
-	prep_lst = [
-			'at', 'in', 'out', 'on', 'off', 'to', 'from', 'with','by','for','of','about','under','over',
-			'between','behind','before','after','through','around','into', 'above', 'atop', 'down'
-			] + [debug_pwd]
+	full_prep_lst = gs.io.get_lst('prep_lst', 'eng') + [debug_pwd]
+#	prep_lst = gs.io.get_lst('prep_lst', 'eng') + [debug_pwd]
+#	prep_lst = [
+#			'at', 'in', 'out', 'on', 'off', 'to', 'from', 'with','by','for','of','about','under','over',
+#			'between','behind','before','after','through','around','into', 'above', 'atop', 'down'
+#			] + [debug_pwd]
 	verb_requires_prep_lst = ['climb'] # why not 'go'
 	intransitive_verb_lst = ['go', 'inventory', 'stand', 'jump', 'wait']
 	prep_verb_do_meth_lst = ['unlock', 'lock', 'attack', 'drink']
@@ -519,7 +521,7 @@ def interpreter(user_input, master_obj_lst):
 		do_noun_cmd_lst, 
 		id_prep_cmd_lst, 
 		id_noun_cmd_lst
-	) = parser(user_input_lst, verb_lst, dir_lst, prep_lst)
+	) = parser(user_input_lst, verb_lst, dir_lst, full_prep_lst)
 
 
 #	# *** unprocessed cmd lst ***

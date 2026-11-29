@@ -72,9 +72,13 @@ engine_static_dict = {
 
 	'debug_disp_lst' : ['get_weight', 'capacity', 'where_is', 'rand_mode'], # used for help; 'rand_mode' = meta_cmd
 
+	'prep_lst' : [
+			'at', 'in', 'out', 'on', 'off', 'to', 'from', 'with','by','for','of','about','under','over',
+			'between','behind','before','after','through','around','into', 'above', 'atop', 'down'
+			], # available prepositions; not all are currently supported
 
 
-	### interp lists ###
+	### old interp lists ###
 
 	'articles_lst' : ['a', 'an', 'the'],
 
@@ -115,10 +119,6 @@ engine_static_dict = {
 
 	'verb_syn_dict' : {
 ##       'kick' : 'attack', # elim because of 'kick with fist' response
-#        'imbibe' : 'drink',
-#        'swig' : 'drink',
-#        'quaff' : 'drink',
-#        'sip' : 'drink',
         'info' : 'help',
 	},
 
