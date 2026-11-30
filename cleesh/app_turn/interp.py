@@ -510,10 +510,6 @@ def interpreter(user_input, master_obj_lst):
 	intransitive_verb_lst = gs.io.get_lst('intransitive_verb_lst', 'eng') # verbs which never reference a do_noun or id_noun
 	id_verb_w_do_meth_lst = gs.io.get_lst('id_verb_w_do_meth_lst', 'eng') # verbs with id_nouns but who's verb method is linked to the do_noun
 
-#	verb_requires_prep_lst = ['climb', 'go'] # infer / error if no prep given
-#	intransitive_verb_lst = ['go', 'inventory', 'stand', 'jump', 'wait'] # verbs which never reference a do_noun or id_noun
-#	prep_verb_do_meth_lst = ['unlock', 'lock', 'attack', 'drink']
-#	id_verb_w_do_meth_lst = ['unlock', 'lock', 'attack', 'drink'] # verbs with id_nouns but who's verb method is linked to the do_noun
 
 	# *** parse input ***
 	(
