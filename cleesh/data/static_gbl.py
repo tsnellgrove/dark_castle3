@@ -77,6 +77,16 @@ engine_static_dict = {
 			'between','behind','before','after','through','around','into', 'above', 'atop', 'down'
 			], # available prepositions; not all are currently supported
 
+	'verb_requires_prep_lst' : ['climb', 'go'], # infer / error if no prep given
+
+	'intransitive_verb_lst' : 
+    		['go', 'inventory', 'stand', 'jump', 'wait'
+            ], # verbs which never reference a do_noun or id_noun
+
+	'id_verb_w_do_meth_lst' : [
+        	'unlock', 'lock', 'attack', 'drink'
+            ], # verbs with id_nouns but who's verb method is linked to the do_noun
+
 
 	### old interp lists ###
 

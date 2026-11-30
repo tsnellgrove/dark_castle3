@@ -506,10 +506,14 @@ def interpreter(user_input, master_obj_lst):
 	debug_cmd_lst = gs.io.get_lst('debug_cmd_lst', 'eng') # full cmds only usable in debug mode
 	verb_lst = action_verb_lst + non_action_verb_lst + syn_verb_lst + debug_cmd_lst
 	full_prep_lst = gs.io.get_lst('prep_lst', 'eng') + [debug_pwd] # available prepositions
+	verb_requires_prep_lst = gs.io.get_lst('verb_requires_prep_lst', 'eng') # infer / error if no prep given
+	intransitive_verb_lst = gs.io.get_lst('intransitive_verb_lst', 'eng') # verbs which never reference a do_noun or id_noun
+	id_verb_w_do_meth_lst = gs.io.get_lst('id_verb_w_do_meth_lst', 'eng') # verbs with id_nouns but who's verb method is linked to the do_noun
 
-	verb_requires_prep_lst = ['climb', 'go'] # infer / error if no prep given
-	intransitive_verb_lst = ['go', 'inventory', 'stand', 'jump', 'wait']
-	prep_verb_do_meth_lst = ['unlock', 'lock', 'attack', 'drink']
+#	verb_requires_prep_lst = ['climb', 'go'] # infer / error if no prep given
+#	intransitive_verb_lst = ['go', 'inventory', 'stand', 'jump', 'wait'] # verbs which never reference a do_noun or id_noun
+#	prep_verb_do_meth_lst = ['unlock', 'lock', 'attack', 'drink']
+#	id_verb_w_do_meth_lst = ['unlock', 'lock', 'attack', 'drink'] # verbs with id_nouns but who's verb method is linked to the do_noun
 
 	# *** parse input ***
 	(
@@ -620,7 +624,8 @@ def interpreter(user_input, master_obj_lst):
 				return None, f"{error_msg}" # unable to test until prep verbs migrated
 			else: # if no error, assign id_noun_obj.name to id_noun_cmd_lst for syntax call
 				id_noun_cmd_lst = [id_noun_obj.name]
-		elif verb_cmd_lst[0] in prep_verb_do_meth_lst and not id_noun_cmd_lst and not id_prep_cmd_lst: # if no id_prep or id_noun given, attempt to infer; return error if ambiguous
+#		elif verb_cmd_lst[0] in prep_verb_do_meth_lst and not id_noun_cmd_lst and not id_prep_cmd_lst: # if no id_prep or id_noun given, attempt to infer; return error if ambiguous
+		elif verb_cmd_lst[0] in id_verb_w_do_meth_lst and not id_noun_cmd_lst and not id_prep_cmd_lst: # if no id_prep or id_noun given, attempt to infer; return error if ambiguous
 			is_infer, id_noun_obj, id_prep_str, err_txt = infer_id_phrase(verb_cmd_lst[0], do_noun_obj, gs)
 			if is_infer:
 				id_noun_cmd_lst = [id_noun_obj.name]
