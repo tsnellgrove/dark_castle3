@@ -87,6 +87,10 @@ engine_static_dict = {
         	'unlock', 'lock', 'attack', 'drink'
             ], # verbs with id_nouns but who's verb method is linked to the do_noun
 
+	'id_verb_w_id_meth_lst' : [
+        	'put', 'show', 'give'
+            ], # verbs with id_nouns but who's verb method is linked to the id_noun
+
 
 	### old interp lists ###
 

@@ -1713,10 +1713,11 @@ To Do List - Dark Castle v3
 					- DONE: centralize meta cmds
 					- DONE: sort out debug_cmd_lst
 					- DONE: centralize main verb lists
-					- TBD: centralize lists in validate(), cmd_exe(), and trig_chk()
 					- DONE: sort out pre-parse errors
 					- DONE: verb_requires_prep_lst and infer_prep() updated to include 'go'
 					- DONE: sort out specialized verb lists
+					- DONE: centralize lists in validate(), cmd_exe(), and trig_chk()
+					- TBD: clean up comments in validate(), cmd_exe(), and trig_chk()
 					- TBD: elim unused central lists / sort out help display lists
 					- TBD: elim indepedent 'start with a known verb!' errors
 					- TBD: re-order / optimize interp() intialization
