@@ -1717,7 +1717,7 @@ To Do List - Dark Castle v3
 					- DONE: verb_requires_prep_lst and infer_prep() updated to include 'go'
 					- DONE: sort out specialized verb lists
 					- DONE: centralize lists in validate(), cmd_exe(), and trig_chk()
-					- TBD: clean up comments in validate(), cmd_exe(), and trig_chk()
+					- DONE: clean up comments in validate(), cmd_exe(), and trig_chk()
 					- TBD: elim unused central lists / sort out help display lists
 					- TBD: elim indepedent 'start with a known verb!' errors
 					- TBD: re-order / optimize interp() intialization
