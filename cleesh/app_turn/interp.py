@@ -19,6 +19,7 @@ def syntax(user_input_tpl, input_verb, do_noun, id_noun, gs):
 		('kill', 'verb_syn') : ['attack'],
 		('murder', 'verb_syn') : ['attack'],
 		('slay', 'verb_syn') : ['attack'],
+		# note: no 'kick' verb_syn due to default unarmed attack with 'fist'
 
 		('climb', 'up', 'input_do_noun') : ['climb', 'up', 'do_noun_str', 'verb_prep_do'],
 		('climb', 'down', 'input_do_noun') : ['climb', 'down', 'do_noun_str', 'verb_prep_do'],

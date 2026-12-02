@@ -19,17 +19,20 @@ engine_static_dict = {
 
 	'debug_pwd' : 'xyzzy', # password to toggle debug mode; previously 'debug_poke53281,0'
 
+
 	### Menu Constants ###
 	'game_lst' : ['cup_of_tea', 'dark_castle'],
 
-	### new interp lists ###
-    
+
+	### lists for input_cleanup, meta, and interp ###
+	'articles_lst' : ['a', 'an', 'the'],
+
 	'meta_one_cmd_lst' : [
 			'quit', 'restart','score', 'version', 'credits', 'verbose', 'brief', 'superbrief', 
 			'rand_mode', 'save', 'restore'
 			], # meta commands have no method, do not interact w/ game; are handled in app_main.py
 
-	'meta_two_cmd_lst' : ['debug', 'help'], # meta comamands that take an argument
+	'meta_two_cmd_lst' : ['debug', 'help', 'info'], # meta comamands that take an argument
 
 	'dir_lst' : [
 			'north', 'south', 'east', 'west',  
@@ -93,9 +96,6 @@ engine_static_dict = {
 
 
 	### old interp lists ###
-
-	'articles_lst' : ['a', 'an', 'the'],
-
 	'pre_interp_word_lst' : ['quit', 'wait', 'again', 'restart', 'save', 'restore'],
 
     'one_word_only_lst' : ['credits', 'score', 'version', 'verbose', 'brief', 'superbrief'],
@@ -111,6 +111,8 @@ engine_static_dict = {
     
 	'var_outcome_verb_lst' : ['give', 'attack'], # for reference; not actually used in score.disp_score()
 
+
+	### input_cleanup dicts ###
 	'abbreviations_dict' : {
 		'n' : 'north',
 		's' : 'south',
@@ -130,12 +132,6 @@ engine_static_dict = {
 		'z' : 'wait',
         'q' : 'quit',
 	},
-
-	'verb_syn_dict' : {
-##       'kick' : 'attack', # elim because of 'kick with fist' response
-        'info' : 'help',
-	},
-
 
 
 	#### ONE WORD & ERRORS ####
