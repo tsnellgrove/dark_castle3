@@ -34,6 +34,11 @@ engine_static_dict = {
 
 	'meta_two_cmd_lst' : ['debug', 'help', 'info'], # meta comamands that take an argument
 
+	'meta_disp_lst' : [
+			'quit', 'restart','score', 'version', 'credits', 'verbose', 'brief', 'superbrief', 
+			'save', 'restore', 'help', 'debug'
+			], # meta cmd display list; used for help
+
 	'dir_lst' : [
 			'north', 'south', 'east', 'west',  
             'northeast', 'northwest', 'southeast', 'southwest', 

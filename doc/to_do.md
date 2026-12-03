@@ -1719,6 +1719,10 @@ To Do List - Dark Castle v3
 					- DONE: centralize lists in validate(), cmd_exe(), and trig_chk()
 					- DONE: clean up comments in validate(), cmd_exe(), and trig_chk()
 					- INPROC: elim unused central lists / sort out help display lists
+						- DONE: create meta_disp_lst and call in io
+						- TBD: fix scenario errors
+						- TBD: fix help text
+						- TBD: fix scenario errors
 					- TBD: elim indepedent 'start with a known verb!' errors
 					- TBD: re-order / optimize interp() intialization
 				- TBD: review pass of verb_cmd_lst[0] => verb_str ??
