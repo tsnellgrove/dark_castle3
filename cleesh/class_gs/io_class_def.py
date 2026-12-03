@@ -252,13 +252,7 @@ class IO(Invisible):
 			output = "Available verbs include: " + ', '.join(sorted(self.get_lst('known_verb_lst','eng')))
 		elif option == 'one-word-commands':
 			display_one_word_lst = (self.get_lst('meta_disp_lst','eng'))
-#			display_one_word_lst = (self.get_lst('one_word_only_lst','eng') + 
-#						self.get_lst('pre_interp_word_lst','eng') + 
-#						self.get_lst('one_word_convert_lst','eng') + 
-#						self.get_lst('one_or_two_word_lst','eng') 
-#					)
 			output = ("Available meta commands include: " + ', '.join(sorted(display_one_word_lst)))
-#			output = ("Available one word commands include: " + ', '.join(sorted(display_one_word_lst)))
 		elif option == 'articles':
 			output = ("The following articles are supported but not required: " + ', '.join(self.get_lst('articles_lst','eng')))
 		elif  option == 'abbreviations':

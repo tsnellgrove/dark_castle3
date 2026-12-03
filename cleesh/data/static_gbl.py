@@ -101,14 +101,6 @@ engine_static_dict = {
 
 
 	### old interp lists ###
-	'pre_interp_word_lst' : ['quit', 'wait', 'again', 'restart', 'save', 'restore'],
-
-    'one_word_only_lst' : ['credits', 'score', 'version', 'verbose', 'brief', 'superbrief'],
-
-	'one_word_convert_lst' : ['inventory', 'look', 'stand', 'jump'],
-
-	'one_or_two_word_lst' : ['help'], 
-
 	'known_verb_lst' : ['attack', 'close', 'drink', 'drop', 'eat', 'examine', 'open',
 		'give', 'go', 'help', 'lock', 'pull','push', 'put', 'read', 'show', 'take',
 		'unlock', 'wear', 'enter', 'exit', 'sit', 'stand', 'stow', 'jump', 'climb'
