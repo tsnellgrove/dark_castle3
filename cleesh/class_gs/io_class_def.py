@@ -250,7 +250,8 @@ class IO(Invisible):
 			output = self.get_str_nr(key_str)
 		elif option == 'verbs':
 			output = "Available verbs include: " + ', '.join(sorted(self.get_lst('known_verb_lst','eng')))
-		elif option == 'one-word-commands':
+#		elif option == 'one-word-commands':
+		elif option == 'meta-commands':
 			display_one_word_lst = (self.get_lst('meta_disp_lst','eng'))
 			output = ("Available meta commands include: " + ', '.join(sorted(display_one_word_lst)))
 		elif option == 'articles':

@@ -1723,8 +1723,11 @@ To Do List - Dark Castle v3
 							- DONE: create meta_disp_lst and call in io
 							- DONE: fix scenario errors
 							- DONE: clean up comments in static_gbl() and gs.io()
-							- TBD: update help text: 'one-word-commands' => 'meta-commands'
-							- TBD: fix scenario errors
+							- DONE: update help text: 'one-word-commands' => 'meta-commands'
+							- DONE: manual test
+							- DONE: scenario test
+							- INPROC: fix scenario errors
+							- TBD: clean up comments in io_class() and static_gbl()
 						- TBD: update / elim lists for 'help verbs'
 						- TBD: full review of 'help' options
 					- TBD: elim indepedent 'start with a known verb!' errors
