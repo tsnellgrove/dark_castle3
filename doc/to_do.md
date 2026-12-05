@@ -1719,15 +1719,15 @@ To Do List - Dark Castle v3
 					- DONE: centralize lists in validate(), cmd_exe(), and trig_chk()
 					- DONE: clean up comments in validate(), cmd_exe(), and trig_chk()
 					- INPROC: elim unused central lists / sort out help display lists
-						- INPROC: update / elim lists for 'help one-word-commands'
+						- DONE: update / elim lists for 'help one-word-commands'
 							- DONE: create meta_disp_lst and call in io
 							- DONE: fix scenario errors
 							- DONE: clean up comments in static_gbl() and gs.io()
 							- DONE: update help text: 'one-word-commands' => 'meta-commands'
 							- DONE: manual test
 							- DONE: scenario test
-							- INPROC: fix scenario errors
-							- TBD: clean up comments in io_class() and static_gbl()
+							- DONE: fix scenario errors
+							- DONE: clean up comments in io_class() and static_gbl()
 						- TBD: update / elim lists for 'help verbs'
 						- TBD: full review of 'help' options
 					- TBD: elim indepedent 'start with a known verb!' errors
