@@ -99,12 +99,19 @@ engine_static_dict = {
         	'put', 'show', 'give'
             ], # verbs with id_nouns but who's verb method is linked to the id_noun
 
+	'verb_disp_lst' : [
+			'attack', 'climb', 'drink', 'drop', 
+			'eat', 'examine', 'give', 'go', 
+			'open', 'push', 'pull', 'put', 'read', 
+			'sit', 'show', 'take', 'unlock', 'wait', 'wear'
+			], # used for help
+
 
 	### old interp lists ###
-	'known_verb_lst' : ['attack', 'close', 'drink', 'drop', 'eat', 'examine', 'open',
-		'give', 'go', 'help', 'lock', 'pull','push', 'put', 'read', 'show', 'take',
-		'unlock', 'wear', 'enter', 'exit', 'sit', 'stand', 'stow', 'jump', 'climb'
-	],
+#	'known_verb_lst' : ['attack', 'close', 'drink', 'drop', 'eat', 'examine', 'open',
+#		'give', 'go', 'help', 'lock', 'pull','push', 'put', 'read', 'show', 'take',
+#		'unlock', 'wear', 'enter', 'exit', 'sit', 'stand', 'stow', 'jump', 'climb'
+#	],
     
 	'var_outcome_verb_lst' : ['give', 'attack'], # for reference; not actually used in score.disp_score()
 
