@@ -105,13 +105,6 @@ engine_static_dict = {
 			'open', 'push', 'pull', 'put', 'read', 
 			'sit', 'show', 'take', 'unlock', 'wait', 'wear'
 			], # used for help
-
-
-	### old interp lists ###
-#	'known_verb_lst' : ['attack', 'close', 'drink', 'drop', 'eat', 'examine', 'open',
-#		'give', 'go', 'help', 'lock', 'pull','push', 'put', 'read', 'show', 'take',
-#		'unlock', 'wear', 'enter', 'exit', 'sit', 'stand', 'stow', 'jump', 'climb'
-#	],
     
 	'var_outcome_verb_lst' : ['give', 'attack'], # for reference; not actually used in score.disp_score()
 
