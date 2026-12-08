@@ -1735,7 +1735,11 @@ To Do List - Dark Castle v3
 							- DONE: scenario test
 							- DONE: fix scenario errors
 							- DONE: clean up comments in io_class() and static_gbl()
-						- TBD: full review of 'help' options
+						- INPROC: full review of 'help' options
+							- DONE: help options review
+							- TBD: fix prepositions
+							- TBD: fix read
+							- TBD: fix verbose
 					- TBD: elim indepedent 'start with a known verb!' errors
 					- TBD: re-order / optimize interp() intialization
 				- TBD: review pass of verb_cmd_lst[0] => verb_str ??
