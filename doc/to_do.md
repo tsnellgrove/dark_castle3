@@ -1718,7 +1718,7 @@ To Do List - Dark Castle v3
 					- DONE: sort out specialized verb lists
 					- DONE: centralize lists in validate(), cmd_exe(), and trig_chk()
 					- DONE: clean up comments in validate(), cmd_exe(), and trig_chk()
-					- INPROC: elim unused central lists / sort out help display lists
+					- DONE: elim unused central lists / sort out help display lists
 						- DONE: update / elim lists for 'help one-word-commands'
 							- DONE: create meta_disp_lst and call in io
 							- DONE: fix scenario errors
@@ -1735,11 +1735,11 @@ To Do List - Dark Castle v3
 							- DONE: scenario test
 							- DONE: fix scenario errors
 							- DONE: clean up comments in io_class() and static_gbl()
-						- INPROC: full review of 'help' options
+						- DONE: full review of 'help' options
 							- DONE: help options review
-							- TBD: fix prepositions
-							- TBD: fix read
-							- TBD: fix verbose
+							- DONE: fix prepositions
+							- DONE: fix read
+							- DONE: fix verbose
 					- TBD: elim indepedent 'start with a known verb!' errors
 					- TBD: re-order / optimize interp() intialization
 				- TBD: review pass of verb_cmd_lst[0] => verb_str ??
