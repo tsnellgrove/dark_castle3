@@ -538,7 +538,7 @@ def interpreter(user_input, master_obj_lst):
 	else:
 		verb_str = verb_cmd_lst[0]
 	# if verb is debug verb but not in debug mode, return error
-	if verb_cmd_lst[0] in debug_cmd_lst and not gs.core.is_debug:
+	if verb_str in debug_cmd_lst and not gs.core.is_debug:
 		return None, "Please start your sentence with a known verb!"
 
 	# apply symetric synonym verb substitution: (e.g. 'leap' => 'jump')

@@ -1740,7 +1740,10 @@ To Do List - Dark Castle v3
 							- DONE: fix prepositions
 							- DONE: fix read
 							- DONE: fix verbose
-					- TBD: elim indepedent 'start with a known verb!' errors
+					- INPROC: elim indepedent 'start with a known verb!' errors
+						- DONE: initial review
+						- TBD: consolidate error() cases
+						- TBD: 
 					- TBD: re-order / optimize interp() intialization
 				- TBD: review pass of verb_cmd_lst[0] => verb_str ??
 				- TBD: re-factor hand_mgmt()
