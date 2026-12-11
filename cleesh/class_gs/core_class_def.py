@@ -107,7 +107,6 @@ class Core(Invisible):
     def set_debug_mode(self, pwd, gs):
         """ Toggles debug mode if the correct password is provided
         """
-#        if pwd != 'xyzzy':
         if pwd != gs.io.get_str_nr('debug_pwd', 'eng'):
             gs.io.buffer("Please start your sentence with a known verb!")
         else:
