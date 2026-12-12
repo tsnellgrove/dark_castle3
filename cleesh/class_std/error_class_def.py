@@ -385,27 +385,27 @@ class Error(Identity):
 
 	# *** two_word debug errors ***
 	def get_weight_err(self, gs):
-		if not gs.core.is_debug:
-			err_txt = ("Please start your sentence with a known verb!")
-			return True, False, err_txt
+#		if not gs.core.is_debug:
+#			err_txt = ("Please start your sentence with a known verb!")
+#			return True, False, err_txt
 		if not (self.is_item() or self.is_creature()):
 			err_txt = ("Only Items and Creatures have weight.")
 			return True, False, err_txt
 		return False, False, ""
 
 	def capacity_err(self, gs):
-		if not gs.core.is_debug:
-			err_txt = ("Please start your sentence with a known verb!")
-			return True, False, err_txt
+#		if not gs.core.is_debug:
+#			err_txt = ("Please start your sentence with a known verb!")
+#			return True, False, err_txt
 		if not self.is_container() and not self.is_creature():
 			err_txt = ("Only Containers and Creatures have capacity.")
 			return True, False, err_txt
 		return False, False, ""
 
 	def where_is_err(self, gs):
-		if not gs.core.is_debug:
-			err_txt = ("Please start your sentence with a known verb!")
-			return True, False, err_txt
+#		if not gs.core.is_debug:
+#			err_txt = ("Please start your sentence with a known verb!")
+#			return True, False, err_txt
 		if self.is_writing():
 			err_txt = (f"The where_is command does not work for objects of Writing class")
 			return True, False, err_txt
