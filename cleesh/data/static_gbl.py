@@ -150,6 +150,9 @@ engine_static_dict = {
 	'dir_err_3' : "You can't go that way.",
 	'dir_err_4' : "And exactly how do you propose to do that?",
 
+	### common interpreter errors ###
+    'unknown_verb_err_0' : "Please start your sentence with a known verb!",
+    
 	### help commands ###
 	'help' : "Help syntax = 'help <option>'. Help options = 'basics', 'abbreviations', 'adjectives', 'articles', 'attack', 'creatures', 'command-queue', 'debug', 'inventory', 'meta-commands', 'multiples', 'prepositions', 'read', 'save', 'travel', 'verbosity', or 'verbs'.",
 	'help_basics' : "You can 'take' an object that you can see. Use 'read' to read text you find written on objects. To travel, use the 'go' command: 'go <cardinal direction>'. Travel can be further abbreviated to just: '<cardinal direction>'.  You can view what you're carying using 'inventory'. Use 'look' to get a description of the room you're in. Start all multi-word commands with a verb. Type 'quit' to quit.",

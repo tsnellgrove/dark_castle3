@@ -1745,8 +1745,11 @@ To Do List - Dark Castle v3
 						- DONE: deep dive review of interp() and core_io()
 						- DONE: comment out usage in error()
 						- DONE: manual & scenario test
-						- TBD: centralize string for "known verb" error in static_gbl()
-						- TBD: clean-up comments in error()
+						- INPROC: centralize string for "known verb" error in static_gbl()
+							- DONE: create "known verb" string in static_gbl()
+							- TBD: call "known verb" string from interp()
+							- TBD: call "known verb" string from io()
+						- TBD: clean-up comments in error(), interp(), and io()
 					- TBD: re-order / optimize interp() intialization
 				- TBD: review pass of verb_cmd_lst[0] => verb_str ??
 				- TBD: re-factor hand_mgmt()
