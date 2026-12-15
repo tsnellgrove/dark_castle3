@@ -1747,7 +1747,7 @@ To Do List - Dark Castle v3
 						- DONE: manual & scenario test
 						- INPROC: centralize string for "known verb" error in static_gbl()
 							- DONE: create "known verb" string in static_gbl()
-							- INPROC: call "known verb" string from core()
+							- DONE: call "known verb" string from core()
 							- TBD: call "known verb" string from interp()
 						- TBD: clean-up comments in error(), interp(), and core()
 					- TBD: re-order / optimize interp() intialization
