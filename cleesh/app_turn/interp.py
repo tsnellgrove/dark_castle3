@@ -534,13 +534,11 @@ def interpreter(user_input, master_obj_lst):
 			verb_str = 'go'
 			verb_cmd_lst.append(verb_str)
 		else:
-#			return None, "Please start your sentence with a known verb!" # won't fire until interp migration complete
-			return None, gs.io.get_str_nr('unknown_verb_err_0') # won't fire until interp migration complete
+			return None, gs.io.get_str_nr('unknown_verb_err_0')
 	else:
 		verb_str = verb_cmd_lst[0]
 	# if verb is debug verb but not in debug mode, return error
 	if verb_str in debug_cmd_lst and not gs.core.is_debug:
-#		return None, "Please start your sentence with a known verb!"
 		return None, gs.io.get_str_nr('unknown_verb_err_0')
 
 	# apply symetric synonym verb substitution: (e.g. 'leap' => 'jump')

@@ -1740,16 +1740,16 @@ To Do List - Dark Castle v3
 							- DONE: fix prepositions
 							- DONE: fix read
 							- DONE: fix verbose
-					- INPROC: elim indepedent 'start with a known verb!' errors
+					- DONE: elim indepedent 'start with a known verb!' errors
 						- DONE: initial review
 						- DONE: deep dive review of interp() and core_io()
 						- DONE: comment out usage in error()
 						- DONE: manual & scenario test
-						- INPROC: centralize string for "known verb" error in static_gbl()
+						- DONE: centralize string for "known verb" error in static_gbl()
 							- DONE: create "known verb" string in static_gbl()
 							- DONE: call "known verb" string from core()
-							- TBD: call "known verb" string from interp()
-						- TBD: clean-up comments in error(), interp(), and core()
+							- DONE: call "known verb" string from interp()
+						- DONE: clean-up comments in error(), interp(), and core()
 					- TBD: re-order / optimize interp() intialization
 				- TBD: review pass of verb_cmd_lst[0] => verb_str ??
 				- TBD: re-factor hand_mgmt()
