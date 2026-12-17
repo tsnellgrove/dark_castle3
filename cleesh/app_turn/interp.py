@@ -621,7 +621,6 @@ def interpreter(user_input, master_obj_lst):
 				return None, f"{error_msg}" # unable to test until prep verbs migrated
 			else: # if no error, assign id_noun_obj.name to id_noun_cmd_lst for syntax call
 				id_noun_cmd_lst = [id_noun_obj.name]
-#		elif verb_cmd_lst[0] in prep_verb_do_meth_lst and not id_noun_cmd_lst and not id_prep_cmd_lst: # if no id_prep or id_noun given, attempt to infer; return error if ambiguous
 		elif verb_cmd_lst[0] in id_verb_w_do_meth_lst and not id_noun_cmd_lst and not id_prep_cmd_lst: # if no id_prep or id_noun given, attempt to infer; return error if ambiguous
 			is_infer, id_noun_obj, id_prep_str, err_txt = infer_id_phrase(verb_cmd_lst[0], do_noun_obj, gs)
 			if is_infer:

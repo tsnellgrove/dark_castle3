@@ -1707,7 +1707,7 @@ To Do List - Dark Castle v3
 					- DONE: clean up comments
 				- DONE: elim use of word1 post sym_syn()
 					- DONE: word1 => verb_str
-				- INPROC: clean up initialization
+				- DONE: clean up initialization
 					- DONE: comment out / re-arange unused
 					- DONE: clean up comments
 					- DONE: centralize meta cmds
@@ -1750,7 +1750,7 @@ To Do List - Dark Castle v3
 							- DONE: call "known verb" string from core()
 							- DONE: call "known verb" string from interp()
 						- DONE: clean-up comments in error(), interp(), and core()
-					- TBD: re-order / optimize interp() intialization
+					- DONE: re-order / optimize interp() intialization
 				- TBD: review pass of verb_cmd_lst[0] => verb_str ??
 				- TBD: re-factor hand_mgmt()
 				- TBD: elim meta_cmd_lst / 'one_word_convert_lst' in static_gbl
