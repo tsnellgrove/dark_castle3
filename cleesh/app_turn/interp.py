@@ -542,7 +542,8 @@ def interpreter(user_input, master_obj_lst):
 		return None, gs.io.get_str_nr('unknown_verb_err_0')
 
 	# apply symetric synonym verb substitution: (e.g. 'leap' => 'jump')
-	tmp_lst, interp_err = syntax((verb_cmd_lst[0], 'verb_syn'), None, None, None, gs)
+	tmp_lst, interp_err = syntax((verb_str, 'verb_syn'), None, None, None, gs)
+#	tmp_lst, interp_err = syntax((verb_cmd_lst[0], 'verb_syn'), None, None, None, gs)
 	if not interp_err:
 		verb_cmd_lst = tmp_lst
 		verb_str = verb_cmd_lst[0]
@@ -563,7 +564,8 @@ def interpreter(user_input, master_obj_lst):
 		print(f"user_cmd_lst_post_do_prep_proc: {cmd_lst}")
 
 	# *** skip do_noun proc if verb is intransitive (e.g. 'go', 'inventory', 'stand', 'jump') ***
-	if verb_cmd_lst[0] not in intransitive_verb_lst:
+	if verb_str not in intransitive_verb_lst:
+#	if verb_cmd_lst[0] not in intransitive_verb_lst:
 
 		# *** do_noun proc ***
 		# if do_noun string(s) exist - convert to do_noun_obj w/ noun_handling(); if error, return error
@@ -611,7 +613,8 @@ def interpreter(user_input, master_obj_lst):
 		print(f"post-asym-syn action_lst: {cmd_lst}")
 
 	# *** skip id_phrase proc if verb is intransitive (e.g. 'go', 'inventory', 'stand', 'jump') ***
-	if verb_cmd_lst[0] not in intransitive_verb_lst:
+#	if verb_cmd_lst[0] not in intransitive_verb_lst:
+	if verb_str not in intransitive_verb_lst:
 
 		# *** id_noun proc ***
 		if id_noun_cmd_lst:

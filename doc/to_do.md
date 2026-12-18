@@ -1751,7 +1751,11 @@ To Do List - Dark Castle v3
 							- DONE: call "known verb" string from interp()
 						- DONE: clean-up comments in error(), interp(), and core()
 					- DONE: re-order / optimize interp() intialization
-				- TBD: review pass of verb_cmd_lst[0] => verb_str ??
+				- INPROC: review pass of verb_cmd_lst[0] => verb_str ??
+					- DONE: first pass verb_str convert
+					- TBD: second pass verb_str convert
+					- TBD: review of verb_cmd_lst returns
+					- TBD: clean up comments in interp()
 				- TBD: re-factor hand_mgmt()
 				- TBD: elim meta_cmd_lst / 'one_word_convert_lst' in static_gbl
 				- TBD: create separate full_verb_lst vs. full_action_lst
