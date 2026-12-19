@@ -1754,7 +1754,7 @@ To Do List - Dark Castle v3
 				- INPROC: review pass of verb_cmd_lst[0] => verb_str ??
 					- DONE: first pass verb_str convert
 					- DONE: second pass verb_str convert
-					- TBD: clean up interp() comments
+					- DONE: clean up interp() comments
 					- TBD: review of verb_cmd_lst returns
 					- TBD: clean up comments in interp()
 				- TBD: re-factor hand_mgmt()

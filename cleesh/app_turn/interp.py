@@ -530,10 +530,8 @@ def interpreter(user_input, master_obj_lst):
 	# *** verb proc ***
 	# if no verb, check to see if first word is a direction; if so, infer 'go' verb; else return error
 	if not verb_cmd_lst:
-#	if len(verb_cmd_lst) == 0:
 		if word1 in dir_lst + ['in', 'out']:
 			verb_str = 'go'
-#			verb_cmd_lst.append(verb_str)
 			verb_cmd_lst = [verb_str]
 		else:
 			return None, gs.io.get_str_nr('unknown_verb_err_0')
@@ -545,7 +543,6 @@ def interpreter(user_input, master_obj_lst):
 
 	# apply symetric synonym verb substitution: (e.g. 'leap' => 'jump')
 	tmp_lst, interp_err = syntax((verb_str, 'verb_syn'), None, None, None, gs)
-#	tmp_lst, interp_err = syntax((verb_cmd_lst[0], 'verb_syn'), None, None, None, gs)
 	if not interp_err: # if error, continue with original verb; if no error, substitute synonym verb
 		verb_cmd_lst = tmp_lst
 		verb_str = verb_cmd_lst[0]
@@ -567,7 +564,6 @@ def interpreter(user_input, master_obj_lst):
 
 	# *** skip do_noun proc if verb is intransitive (e.g. 'go', 'inventory', 'stand', 'jump') ***
 	if verb_str not in intransitive_verb_lst:
-#	if verb_cmd_lst[0] not in intransitive_verb_lst:
 
 		# *** do_noun proc ***
 		# if do_noun string(s) exist - convert to do_noun_obj w/ noun_handling(); if error, return error
@@ -592,9 +588,7 @@ def interpreter(user_input, master_obj_lst):
 	# the noun and the direction are inferred, the noun's inference hint reads first - "(the Tree)"
 	# before "(choosing the 'up' direction...)" - matching natural reading order
 	if len(do_prep_cmd_lst) == 0 and verb_str in verb_requires_prep_lst:
-#	if len(do_prep_cmd_lst) == 0 and verb_cmd_lst[0] in verb_requires_prep_lst:
 		prep_inferred, prep_str, err_txt = infer_prep(gs, verb_str)
-#		prep_inferred, prep_str, err_txt = infer_prep(gs, verb_cmd_lst[0])
 		if prep_inferred:
 			do_prep_cmd_lst = [prep_str]
 		else:
@@ -618,7 +612,6 @@ def interpreter(user_input, master_obj_lst):
 		print(f"post-asym-syn action_lst: {cmd_lst}")
 
 	# *** skip id_phrase proc if verb is intransitive (e.g. 'go', 'inventory', 'stand', 'jump') ***
-#	if verb_cmd_lst[0] not in intransitive_verb_lst:
 	if verb_str not in intransitive_verb_lst:
 
 		# *** id_noun proc ***
@@ -629,10 +622,8 @@ def interpreter(user_input, master_obj_lst):
 				return None, f"{error_msg}" # unable to test until prep verbs migrated
 			else: # if no error, assign id_noun_obj.name to id_noun_cmd_lst for syntax call
 				id_noun_cmd_lst = [id_noun_obj.name]
-#		elif verb_cmd_lst[0] in id_verb_w_do_meth_lst and not id_noun_cmd_lst and not id_prep_cmd_lst: # if no id_prep or id_noun given, attempt to infer; return error if ambiguous
 		elif verb_str in id_verb_w_do_meth_lst and not id_noun_cmd_lst and not id_prep_cmd_lst: # if no id_prep or id_noun given, attempt to infer; return error if ambiguous
 			is_infer, id_noun_obj, id_prep_str, err_txt = infer_id_phrase(verb_str, do_noun_obj, gs)
-#			is_infer, id_noun_obj, id_prep_str, err_txt = infer_id_phrase(verb_cmd_lst[0], do_noun_obj, gs)
 			if is_infer:
 				id_noun_cmd_lst = [id_noun_obj.name]
 				id_prep_cmd_lst = [id_prep_str]
