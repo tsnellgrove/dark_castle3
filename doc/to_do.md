@@ -1755,7 +1755,11 @@ To Do List - Dark Castle v3
 					- DONE: first pass verb_str convert
 					- DONE: second pass verb_str convert
 					- DONE: clean up interp() comments
-					- TBD: review of verb_cmd_lst returns
+					- INPROC: review of verb_cmd_lst returns
+						- DONE: syntax() => is actually returning action_lst => no change
+						- DONE: asym_syn() => pass and return verb_str
+						- TBD:
+						- TBD: clean up interp() and asym_syn() 
 					- TBD: clean up comments in interp()
 				- TBD: re-factor hand_mgmt()
 				- TBD: elim meta_cmd_lst / 'one_word_convert_lst' in static_gbl
