@@ -192,9 +192,7 @@ def syntax(user_input_tpl, input_verb, do_noun, id_noun, gs):
 			action_lst[index] = gs.core.get_str_to_obj_dict(id_noun) # convert to obj
 	return action_lst, None
 
-# def asym_syn(verb_cmd_lst, do_prep_lst, do_noun_obj, gs):
 def asym_syn(verb_str, do_prep_lst, do_noun_obj, gs):
-#	verb_str = verb_cmd_lst[0]
 	if do_prep_lst:
 		do_prep_str = do_prep_lst[0]
 	else:
@@ -256,7 +254,6 @@ def asym_syn(verb_str, do_prep_lst, do_noun_obj, gs):
 			verb_str = 'drink'
 		else:
 			verb_str = 'eat'
-#	return [verb_str], do_prep_lst, do_noun_obj, interp_err
 	return verb_str, do_prep_lst, do_noun_obj, interp_err
 
 ### unified infer do_noun function for all verbs ###
@@ -524,7 +521,7 @@ def interpreter(user_input, master_obj_lst):
 	) = parser(user_input_lst, verb_lst, dir_lst, full_prep_lst)
 
 
-#	# *** unprocessed cmd lst ***
+	# *** unprocessed cmd lst ***
 	if tst_mode:
 		cmd_lst = verb_cmd_lst + do_prep_cmd_lst + do_noun_cmd_lst + id_prep_cmd_lst + id_noun_cmd_lst
 		print(f"user_cmd_lst_pre_verb_proc: {cmd_lst}")
@@ -601,12 +598,9 @@ def interpreter(user_input, master_obj_lst):
 
 	# *** aysm_syn - used by all verbs ***
 	# check for conditional asymetric verb synonym
-#	verb_cmd_lst, do_prep_cmd_lst, do_noun_obj, interp_err = asym_syn(verb_cmd_lst, do_prep_cmd_lst, do_noun_obj, gs)
 	verb_str, do_prep_cmd_lst, do_noun_obj, interp_err = asym_syn(verb_str, do_prep_cmd_lst, do_noun_obj, gs)
-#	verb_cmd_lst, do_prep_cmd_lst, do_noun_obj, interp_err = asym_syn(verb_str, do_prep_cmd_lst, do_noun_obj, gs)
 	if interp_err:
 		return None, interp_err
-#	verb_str = verb_cmd_lst[0] # new
 	verb_cmd_lst = [verb_str] # new
 	if do_noun_obj is not None:
 		do_noun_cmd_lst = [do_noun_obj.name]
