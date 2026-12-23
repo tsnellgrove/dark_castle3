@@ -1760,10 +1760,11 @@ To Do List - Dark Castle v3
 						- DONE: asym_syn() => pass and return verb_str
 					- DONE: clean up comments in interp() and asym_syn() 
 				- INPROC: re-factor hand_mgmt()
-					- INPROC: simplify existing
-					- TBD: set is_hand_swap == True w/ conditions
-					- TBD: set uni_noun_obj
-					- TBD: unify code
+					- DONE: set is_swappable == True w/ conditions
+					- DONE: set uni_noun_obj
+					- DONE: unify code
+					- TBD: manual play-thru / test
+					- TBD: clean up comments
 					- TBD: centralize lists
 				- TBD: elim meta_cmd_lst / 'one_word_convert_lst' in static_gbl
 				- TBD: create separate full_verb_lst vs. full_action_lst
