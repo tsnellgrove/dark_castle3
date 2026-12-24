@@ -1759,13 +1759,13 @@ To Do List - Dark Castle v3
 						- DONE: syntax() => is actually returning action_lst => no change
 						- DONE: asym_syn() => pass and return verb_str
 					- DONE: clean up comments in interp() and asym_syn() 
-				- INPROC: re-factor hand_mgmt()
+				- DONE: re-factor hand_mgmt()
 					- DONE: set is_swappable == True w/ conditions
 					- DONE: set uni_noun_obj
 					- DONE: unify code
-					- TBD: manual play-thru / test
-					- TBD: clean up comments
-					- TBD: centralize lists
+					- DONE: manual play-thru / test
+					- DONE: clean up comments
+					- DONE: centralize lists
 				- TBD: elim meta_cmd_lst / 'one_word_convert_lst' in static_gbl
 				- TBD: create separate full_verb_lst vs. full_action_lst
 				- TBD: fix 'blank' first attrib in noun_handling() call

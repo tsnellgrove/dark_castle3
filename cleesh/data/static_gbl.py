@@ -108,6 +108,9 @@ engine_static_dict = {
     
 	'var_outcome_verb_lst' : ['give', 'attack'], # for reference; not actually used in score.disp_score()
 
+	'hand_mgmt_do_verb_lst' : ['wear', 'stow','drop', 'eat', 'put', 'show', 'give'], # verbs that require hand management for do_noun
+
+	'hand_mgmt_id_verb_lst' : ['attack', 'lock', 'unlock', 'drink'], # verbs that require hand management for id_noun
 
 	### input_cleanup dicts ###
 	'abbreviations_dict' : {
