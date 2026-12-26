@@ -1772,7 +1772,8 @@ To Do List - Dark Castle v3
 					- DONE: switch passing master_obj_lst to passing gs
 					- DONE: fix 'blank' first attrib in noun_handling() call
 					- DONE: clean up noun_handling() internal noun proc vars
-					- TBD: clean up comments in interp() and noun_handling()
+					- DONE: clean up comments in interp() and noun_handling()
+					- TBD: review noun_handling() return var
 				- TBD: extract noun list assignments (do, asym, & id)??
 				- TBD: full review of lst vs. str
 				- TBD: full review of returns
