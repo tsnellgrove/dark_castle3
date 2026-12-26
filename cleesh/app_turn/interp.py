@@ -193,11 +193,6 @@ def syntax(user_input_tpl, input_verb, do_noun, id_noun, gs):
 	return action_lst, None
 
 def asym_syn(verb_str, do_prep_lst, do_noun_cmd_lst, gs):
-# def asym_syn(verb_str, do_prep_lst, do_noun_obj, gs):
-#	if do_prep_lst:
-#		do_prep_str = do_prep_lst[0]
-#	else:
-#		do_prep_str = None
 	interp_err = None
 	# consume repeat_str immediately - guards exactly the one command that was just auto-queued via insert_cmd_queue(), preventing infinite re-rewriting (e.g. climb() queuing "go up", which would otherwise get rewritten right back into 'climb' below)
 	repeat_str = gs.io.repeat_str
@@ -209,9 +204,8 @@ def asym_syn(verb_str, do_prep_lst, do_noun_cmd_lst, gs):
 		dir_str = do_prep_str
 		# suppress_buffer=True: don't reveal the inferred climbable object until we've decided the rewrite is worth doing
 		exactly_one_climbable, climbable_noun_lst, _ = infer_do_noun(gs, 'climb', suppress_buffer=True)
-	#	exactly_one_climbable, climbable_obj, _ = infer_do_noun(gs, 'climb', suppress_buffer=True)
 		if exactly_one_climbable:
-			climbable_obj = gs.core.get_str_to_obj_dict(climbable_noun_lst[0]) #new
+			climbable_obj = gs.core.get_str_to_obj_dict(climbable_noun_lst[0])
 			has_custom_err = gs.io.chk_str_exist(f"{gs.core.hero.name}_climb_{dir_str}_{climbable_obj.name}_err")
 			if gs.map.chk_valid_dir(gs.map.hero_rm, dir_str) or has_custom_err:
 				gs.io.buffer(f"(the {climbable_obj.full_name})")
@@ -259,9 +253,9 @@ def asym_syn(verb_str, do_prep_lst, do_noun_cmd_lst, gs):
 			verb_str = 'drink'
 		else:
 			verb_str = 'eat'
-#	return verb_str, do_prep_lst, do_noun_obj, interp_err
-	do_noun_cmd_lst = [do_noun_obj.name] if do_noun_obj else [] #new
-	return verb_str, do_prep_lst, do_noun_cmd_lst, interp_err # new
+
+	do_noun_cmd_lst = [do_noun_obj.name] if do_noun_obj else []
+	return verb_str, do_prep_lst, do_noun_cmd_lst, interp_err
 
 ### unified infer do_noun function for all verbs ###
 def infer_do_noun(gs, verb_str, suppress_buffer=False):
@@ -333,9 +327,8 @@ def infer_do_noun(gs, verb_str, suppress_buffer=False):
 
 	if do_noun_count == 1 and infer_txt is not None and not suppress_buffer:
 		gs.io.buffer(infer_txt)
-#	return do_noun_count == 1, do_noun_obj, err_txt
 
-	do_noun_cmd_lst = [do_noun_obj.name] if do_noun_obj else [] #new
+	do_noun_cmd_lst = [do_noun_obj.name] if do_noun_obj else []
 	return do_noun_count == 1, do_noun_cmd_lst, err_txt
 
 
@@ -384,10 +377,8 @@ def infer_id_phrase(verb_str, do_noun_cmd_lst, gs):
 					break
 	if is_infer:
 		gs.io.buffer(infer_txt)
-	id_noun_cmd_lst = [id_noun_obj.name] if id_noun_obj else [] #new
-	id_prep_cmd_lst = [id_prep_str] if id_prep_str else [] #new
-
-#	return is_infer, id_noun_obj, id_prep_str, err_txt
+	id_noun_cmd_lst = [id_noun_obj.name] if id_noun_obj else []
+	id_prep_cmd_lst = [id_prep_str] if id_prep_str else []
 	return is_infer, id_noun_cmd_lst, id_prep_cmd_lst, err_txt
 
 
@@ -446,7 +437,6 @@ def noun_handling(gs, noun_cmd_lst):
 			return True, f"I don't see a {noun_adj_1.capitalize()} here.", None
 		if root_count > 1:
 			return True, f"I see more than one {noun_adj_1.capitalize()}. Please use the full name.", None
-#	return False, "", noun_obj
 	return False, "", [noun_obj.name]
 
 
@@ -512,8 +502,6 @@ def interpreter(user_input, master_obj_lst):
 	debug_pwd = gs.io.get_str_nr('debug_pwd', 'eng')
 
 	interp_err = None
-	do_noun_obj = None
-	id_noun_obj = None
 	action_lst = None
 
 	action_verb_lst = gs.io.get_lst('action_verb_lst','eng') # have a method and / or err routine
@@ -581,22 +569,12 @@ def interpreter(user_input, master_obj_lst):
 	if verb_str not in intransitive_verb_lst:
 
 		# *** do_noun proc ***
-#		# if do_noun string(s) exist - convert to do_noun_obj w/ noun_handling()
-#		if len(do_noun_cmd_lst) > 0:
 		if do_noun_cmd_lst:
-#			error_state, error_msg, do_noun_obj = noun_handling(gs, do_noun_cmd_lst)
 			error_state, error_msg, do_noun_cmd_lst = noun_handling(gs, do_noun_cmd_lst)
 			if error_state:
 				return None, f"{error_msg}"
-#			else:
-#				do_noun_cmd_lst = [do_noun_obj.name]
-		else: # if do_noun string does not exist, attempt to infer; return error if not possible
+		else: # if do_noun does not exist, attempt to infer; return error if not possible
 			exactly_one, do_noun_cmd_lst, err_txt = infer_do_noun(gs, verb_str)
-#			exactly_one, do_noun_obj, err_txt = infer_do_noun(gs, verb_str)
-#			if exactly_one:
-#				do_noun_cmd_lst = [do_noun_obj.name]
-#			else:
-#				return None, f"{err_txt}"
 			if not exactly_one:
 				return None, f"{err_txt}"
 		
@@ -617,14 +595,9 @@ def interpreter(user_input, master_obj_lst):
 	# *** aysm_syn - used by all verbs ***
 	# check for conditional asymetric verb synonym
 	verb_str, do_prep_cmd_lst, do_noun_cmd_lst, interp_err = asym_syn(verb_str, do_prep_cmd_lst, do_noun_cmd_lst, gs)
-#	verb_str, do_prep_cmd_lst, do_noun_obj, interp_err = asym_syn(verb_str, do_prep_cmd_lst, do_noun_obj, gs)
 	if interp_err:
 		return None, interp_err
 	verb_cmd_lst = [verb_str] # new
-#	if do_noun_obj is not None:
-#		do_noun_cmd_lst = [do_noun_obj.name]
-#	else:
-#		do_noun_cmd_lst = []
 	if tst_mode:
 		cmd_lst = verb_cmd_lst + do_prep_cmd_lst + do_noun_cmd_lst + id_prep_cmd_lst + id_noun_cmd_lst
 		print(f"post-asym-syn action_lst: {cmd_lst}")
@@ -634,19 +607,11 @@ def interpreter(user_input, master_obj_lst):
 
 		# *** id_noun proc ***
 		if id_noun_cmd_lst:
-#			error_state, error_msg, id_noun_obj = noun_handling(gs, id_noun_cmd_lst)
 			error_state, error_msg, id_noun_cmd_lst = noun_handling(gs, id_noun_cmd_lst)
 			if error_state:
 				return None, f"{error_msg}"
-#			else:
-#				id_noun_cmd_lst = [id_noun_obj.name]
 		elif verb_str in id_verb_w_do_meth_lst and not id_noun_cmd_lst and not id_prep_cmd_lst: # if no id_prep or id_noun given, attempt to infer; return error if ambiguous
 			is_infer, id_noun_cmd_lst, id_prep_cmd_lst, err_txt = infer_id_phrase(verb_str, do_noun_cmd_lst, gs)
-#			is_infer, id_noun_obj, id_prep_str, err_txt = infer_id_phrase(verb_str, do_noun_obj, gs)
-#			if is_infer:
-#				id_noun_cmd_lst = [id_noun_obj.name]
-#				id_prep_cmd_lst = [id_prep_str]
-#			else:
 			if not is_infer:
 				return None, f"{err_txt}"
 		if tst_mode:
@@ -654,27 +619,17 @@ def interpreter(user_input, master_obj_lst):
 			print(f"user_cmd_lst_post_id_phrase_proc: {cmd_lst}")
 
 	# *** syntax call - used by all verbs ***
-	# (note do_noun and id_noun substitution)
 	syntax_do_lst = ['input_do_noun'] if do_noun_cmd_lst else []
 	do_noun_str = do_noun_cmd_lst[0] if do_noun_cmd_lst else None
-#	if do_noun_obj is not None:
-#		syntax_do_lst = ['input_do_noun']
-#		do_noun_str = do_noun_obj.name
-#	else:
-#		syntax_do_lst = []
-#		do_noun_str = None
 	syntax_id_lst = ['input_id_noun'] if id_noun_cmd_lst else []
 	id_noun_str = id_noun_cmd_lst[0] if id_noun_cmd_lst else None
-#	if id_noun_obj is not None:
-#		syntax_id_lst = ['input_id_noun']
-#		id_noun_str = id_noun_obj.name
-#	else:
-#		syntax_id_lst = []
-#		id_noun_str = None
 	user_syntax_lst = verb_cmd_lst + do_prep_cmd_lst + syntax_do_lst + id_prep_cmd_lst + syntax_id_lst
+
 	if tst_mode:
 		print(f"user_syntax_lst: {user_syntax_lst}")
+
 	action_lst, interp_err = syntax(tuple(user_syntax_lst), verb_str, do_noun_str, id_noun_str, gs)
+
 	if interp_err:
 		return None, interp_err
 	if tst_mode:
