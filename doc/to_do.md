@@ -1773,8 +1773,17 @@ To Do List - Dark Castle v3
 					- DONE: fix 'blank' first attrib in noun_handling() call
 					- DONE: clean up noun_handling() internal noun proc vars
 					- DONE: clean up comments in interp() and noun_handling()
-					- TBD: review noun_handling() return var
-				- TBD: extract noun list assignments (do, asym, & id)??
+					- INPROC: review noun_handling() return var
+						- IDEA: use noun_cmd_lst within body of interp(); convert to noun_obj in funcs
+						- DONE: update noun_handling() to return noun_cmd_lst
+						- DONE: update noun_handling() calls to accept noun_cmd_lst
+						- DONE: address infer_do_noun() call
+						- DONE: address asym() do_noun_obj call
+						- DONE: address infer_id_phrase() noun_obj call
+						- DONE: syntax() var prep
+						- TBD: clean up comments in noun_handling() and interp()
+						- TBD: refactor noun_obj internally in noun_handling()
+					- TBD: review noun_infer() return var
 				- TBD: full review of lst vs. str
 				- TBD: full review of returns
 				- TBD: full review of interim values
