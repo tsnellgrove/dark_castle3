@@ -1766,9 +1766,13 @@ To Do List - Dark Castle v3
 					- DONE: manual play-thru / test
 					- DONE: clean up comments
 					- DONE: centralize lists
-				- TBD: elim meta_cmd_lst / 'one_word_convert_lst' in static_gbl
-				- TBD: create separate full_verb_lst vs. full_action_lst
-				- TBD: fix 'blank' first attrib in noun_handling() call
+				- CANCEL: elim meta_cmd_lst / 'one_word_convert_lst' in static_gbl
+				- CANCEL: create separate full_verb_lst vs. full_action_lst
+				- INPROC: noun_handling()
+					- DONE: switch passing master_obj_lst to passing gs
+					- DONE: fix 'blank' first attrib in noun_handling() call
+					- DONE: clean up noun_handling() internal noun proc vars
+					- TBD: clean up comments in interp() and noun_handling()
 				- TBD: extract noun list assignments (do, asym, & id)??
 				- TBD: full review of lst vs. str
 				- TBD: full review of returns

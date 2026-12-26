@@ -399,39 +399,57 @@ def infer_prep(gs, verb_str):
 
 
 ### handle nouns and adjectives
-def noun_handling(master_obj_lst, user_input_lst):
-	gs = master_obj_lst[0]
-	word2_txt = user_input_lst[1]
+def noun_handling(gs, noun_cmd_lst):
+## def noun_handling(gs, user_input_lst):
+# def noun_handling(master_obj_lst, user_input_lst):
+#	gs = master_obj_lst[0]
+##	word2_txt = user_input_lst[1]
+	noun_adj_1 = noun_cmd_lst[0]
 
-	# convert 3-word verb-adj-noun commands into verb-obj_name commands
-	if len(user_input_lst) == 3:
-		word3_txt = user_input_lst[2]
-		user_input_lst[1] = word2_txt + "_" + word3_txt
-		word2_txt = user_input_lst[1]
-		del user_input_lst[2]
+##	# convert 3-word verb-adj-noun commands into verb-obj_name commands
+	# convert 2-word adj-noun commands into obj_name commands
+##	if len(user_input_lst) == 3:
+	if len(noun_cmd_lst) == 2:
+##		word3_txt = user_input_lst[2]
+		noun_adj_2 = noun_cmd_lst[1]
+##		user_input_lst[1] = word2_txt + "_" + word3_txt
+		noun_cmd_lst[0] = noun_adj_1 + "_" + noun_adj_2
+##		word2_txt = user_input_lst[1]
+		noun_adj_1 = noun_cmd_lst[0]
+##		del user_input_lst[2]
+		del noun_cmd_lst[1]
 
 	# error out commands that are still longer than two words
-	if len(user_input_lst) > 2:
+##	if len(user_input_lst) > 2:
+	if len(noun_cmd_lst) > 2:
 		return True, f"Can you state that more simply? {gs.core.hero.full_name} is a person of few words!", None
 
 	try: # check to see if word2 is a known obj_name
-		word2_obj = gs.core.get_str_to_obj_dict(word2_txt)
+##		word2_obj = gs.core.get_str_to_obj_dict(word2_txt)
+		noun_obj = gs.core.get_str_to_obj_dict(noun_adj_1)
 	except: # check to see if the word2 is a root_name; convert to obj_name if valid
 		scope_lst = gs.map.hero_rm.get_vis_contain_lst(gs)
 		root_count = 0
 		for obj in scope_lst:
-			if obj.root_name == word2_txt:
+##			if obj.root_name == word2_txt:
+			if obj.root_name == noun_adj_1:
 				root_count += 1
-				word2_obj = obj
+##				word2_obj = obj
+				noun_obj = obj
 			if obj.has_writing():
-				if obj.writing.root_name == word2_txt:
+##				if obj.writing.root_name == word2_txt:
+				if obj.writing.root_name == noun_adj_1:
 					root_count += 1
-					word2_obj = obj.writing
+##					word2_obj = obj.writing
+					noun_obj = obj.writing
 		if root_count < 1:
-			return True, f"I don't see a {word2_txt.capitalize()} here.", None
+##			return True, f"I don't see a {word2_txt.capitalize()} here.", None
+			return True, f"I don't see a {noun_adj_1.capitalize()} here.", None
 		if root_count > 1:
-			return True, f"I see more than one {word2_txt.capitalize()}. Please use the full name.", None
-	return False, "", word2_obj
+##			return True, f"I see more than one {word2_txt.capitalize()}. Please use the full name.", None
+			return True, f"I see more than one {noun_adj_1.capitalize()}. Please use the full name.", None
+##	return False, "", word2_obj
+	return False, "", noun_obj
 
 
 def parser(user_input_lst, verb_lst, dir_lst, prep_lst):
@@ -567,8 +585,9 @@ def interpreter(user_input, master_obj_lst):
 		# *** do_noun proc ***
 		# if do_noun string(s) exist - convert to do_noun_obj w/ noun_handling(); if error, return error
 		if len(do_noun_cmd_lst) > 0:
-			do_noun_cmd_lst.insert(0, 'blank') # temporary placeholder for verb in noun_handling call
-			error_state, error_msg, do_noun_obj = noun_handling(master_obj_lst, do_noun_cmd_lst) # in future, pass without verb and prep
+##			do_noun_cmd_lst.insert(0, 'blank') # temporary placeholder for verb in noun_handling call
+#			error_state, error_msg, do_noun_obj = noun_handling(master_obj_lst, do_noun_cmd_lst) # in future, pass without verb and prep
+			error_state, error_msg, do_noun_obj = noun_handling(gs, do_noun_cmd_lst)
 			# if noun_handling() error_state = True, return error
 			if error_state:
 				return None, f"{error_msg}"
@@ -615,8 +634,9 @@ def interpreter(user_input, master_obj_lst):
 
 		# *** id_noun proc ***
 		if id_noun_cmd_lst:
-			id_noun_cmd_lst.insert(0, 'blank') # temporary placeholder for verb in noun_handling call
-			error_state, error_msg, id_noun_obj = noun_handling(master_obj_lst, id_noun_cmd_lst) # in future, pass without verb and prep
+##			id_noun_cmd_lst.insert(0, 'blank') # temporary placeholder for verb in noun_handling call
+#			error_state, error_msg, id_noun_obj = noun_handling(master_obj_lst, id_noun_cmd_lst) # in future, pass without verb and prep
+			error_state, error_msg, id_noun_obj = noun_handling(gs, id_noun_cmd_lst)
 			if error_state:
 				return None, f"{error_msg}" # unable to test until prep verbs migrated
 			else: # if no error, assign id_noun_obj.name to id_noun_cmd_lst for syntax call
