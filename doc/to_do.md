@@ -1782,7 +1782,7 @@ To Do List - Dark Castle v3
 						- DONE: address infer_id_phrase() noun_obj call
 						- DONE: syntax() var prep
 						- DONE: clean up comments in noun_handling() and interp()
-						- TBD: review prep_infer()
+						- INPROC: review prep_infer()
 						- TBD: simplify interp() body to use either verb_str or verb_cmd_lst
 						- TBD: refactor noun_obj internally in noun_handling()
 					- TBD: review noun_infer() return var
