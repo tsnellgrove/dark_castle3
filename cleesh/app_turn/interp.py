@@ -402,7 +402,6 @@ def infer_prep(gs, verb_str):
 	elif verb_str == 'go':
 		err_txt = f"Which way do you want to {verb_str}?"
 
-#	return prep_inferred, prep_str, err_txt
 	return prep_inferred, [prep_str], err_txt
 
 
@@ -584,11 +583,7 @@ def interpreter(user_input, master_obj_lst):
 	# the noun and the direction are inferred, the noun's inference hint reads first - "(the Tree)"
 	# before "(choosing the 'up' direction...)" - matching natural reading order
 	if len(do_prep_cmd_lst) == 0 and verb_str in verb_requires_prep_lst:
-#		prep_inferred, prep_str, err_txt = infer_prep(gs, verb_str)
 		prep_inferred, do_prep_cmd_lst, err_txt = infer_prep(gs, verb_str)
-#		if prep_inferred:
-#			do_prep_cmd_lst = [prep_str]
-#		else:
 		if not prep_inferred:
 			return None, f"{err_txt}" # was unable to fully test
 	if tst_mode:
