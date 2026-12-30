@@ -535,7 +535,6 @@ def interpreter(user_input, master_obj_lst):
 	if not verb_cmd_lst:
 		if word1 in dir_lst + ['in', 'out']:
 			verb_str = 'go'
-#			verb_cmd_lst = [verb_str]
 		else:
 			return None, gs.io.get_str_nr('unknown_verb_err_0')
 	else:
@@ -547,12 +546,9 @@ def interpreter(user_input, master_obj_lst):
 	# apply symetric synonym verb substitution: (e.g. 'leap' => 'jump')
 	tmp_lst, interp_err = syntax((verb_str, 'verb_syn'), None, None, None, gs)
 	if not interp_err: # if error, continue with original verb; if no error, substitute synonym verb
-#		verb_cmd_lst = tmp_lst
-#		verb_str = verb_cmd_lst[0]
 		verb_str = tmp_lst[0]
 	if tst_mode:
 		cmd_lst = [verb_str] + do_prep_cmd_lst + do_noun_cmd_lst + id_prep_cmd_lst + id_noun_cmd_lst
-#		cmd_lst = verb_cmd_lst + do_prep_cmd_lst + do_noun_cmd_lst + id_prep_cmd_lst + id_noun_cmd_lst
 		print(f"user_cmd_lst_post_verb_proc: {cmd_lst}")
 
 	# *** do_prep proc ***
@@ -560,9 +556,7 @@ def interpreter(user_input, master_obj_lst):
 	if len(do_prep_cmd_lst) > 0:
 		tmp_lst, interp_err = syntax(tuple([verb_str] + do_prep_cmd_lst + ['prep_phrase_convert']), None, None, None, gs)
 		if not interp_err: # if error, continue with original verb; if no error, substitute synonym verb
-#			verb_cmd_lst = tmp_lst
 			do_prep_cmd_lst = []
-#			verb_str = verb_cmd_lst[0]
 			verb_str = tmp_lst[0]
 	if tst_mode:
 		cmd_lst = [verb_str] + do_prep_cmd_lst + do_noun_cmd_lst + id_prep_cmd_lst + id_noun_cmd_lst
@@ -598,7 +592,6 @@ def interpreter(user_input, master_obj_lst):
 	verb_str, do_prep_cmd_lst, do_noun_cmd_lst, interp_err = asym_syn(verb_str, do_prep_cmd_lst, do_noun_cmd_lst, gs)
 	if interp_err:
 		return None, interp_err
-#	verb_cmd_lst = [verb_str] # new
 	if tst_mode:
 		cmd_lst = [verb_str] + do_prep_cmd_lst + do_noun_cmd_lst + id_prep_cmd_lst + id_noun_cmd_lst
 		print(f"post-asym-syn action_lst: {cmd_lst}")
