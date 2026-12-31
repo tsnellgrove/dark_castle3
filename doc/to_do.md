@@ -1785,7 +1785,7 @@ To Do List - Dark Castle v3
 						- DONE: review infer_prep(): prep_str => do_prep_cmd_lst
 						- DONE: simplify interp() body to use either verb_str or verb_cmd_lst
 						- TBD: refactor noun_obj internally in noun_handling()
-					- TBD: review noun_infer() return var
+					- TBD: review noun_handling() return var
 				- TBD: full review of lst vs. str
 				- TBD: full review of returns
 				- TBD: full review of interim values
