@@ -1768,12 +1768,12 @@ To Do List - Dark Castle v3
 					- DONE: centralize lists
 				- CANCEL: elim meta_cmd_lst / 'one_word_convert_lst' in static_gbl
 				- CANCEL: create separate full_verb_lst vs. full_action_lst
-				- INPROC: noun_handling()
+				- DONE noun_handling()
 					- DONE: switch passing master_obj_lst to passing gs
 					- DONE: fix 'blank' first attrib in noun_handling() call
 					- DONE: clean up noun_handling() internal noun proc vars
 					- DONE: clean up comments in interp() and noun_handling()
-					- INPROC: review noun_handling() return var
+					- DONE: review noun_handling() return var
 						- IDEA: use noun_cmd_lst within body of interp(); convert to noun_obj in funcs
 						- DONE: update noun_handling() to return noun_cmd_lst
 						- DONE: update noun_handling() calls to accept noun_cmd_lst
@@ -1784,11 +1784,10 @@ To Do List - Dark Castle v3
 						- DONE: clean up comments in noun_handling() and interp()
 						- DONE: review infer_prep(): prep_str => do_prep_cmd_lst
 						- DONE: simplify interp() body to use either verb_str or verb_cmd_lst
-						- TBD: refactor noun_obj internally in noun_handling()
-					- TBD: review noun_handling() return var
-				- TBD: full review of lst vs. str
-				- TBD: full review of returns
-				- TBD: full review of interim values
+					- CANCEL: review noun_handling() return var - delay until noun_handling() update
+				- CANCEL: full review of lst vs. str
+				- CANCEL: full review of returns
+				- CANCEL: full review of interim values
 				- TBD: update input_cleanup()
 				- TBD: generalize "don't possess" error
 				- TBD: pull all 'meta' and 'meta_term' exclusions into app_main()
